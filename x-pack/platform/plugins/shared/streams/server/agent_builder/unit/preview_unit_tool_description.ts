@@ -51,6 +51,7 @@ export const STREAMS_PREVIEW_UNIT_TOOL_DESCRIPTION = dedent(`
     - "no_data": unit can receive this signal but has no data now
 
   **Result (operation "simulate"):**
+  - diagnostics: draft diagnostics outside the selected node, as warnings that do not stop the node run
   - problems: grouped step errors with step, processor, optional operation, effect, message, count
     - effect values: "continued", "misrouted", "batch_dropped"
   - steps: per-step summary with index, processor and changed-field paths
@@ -58,7 +59,7 @@ export const STREAMS_PREVIEW_UNIT_TOOL_DESCRIPTION = dedent(`
   - records: per record
     - id
     - steps: one result per step
-      - result values: "changed", "unchanged", "skipped", "dropped", "failed", "not_run"
+      - result values: "changed", "unchanged", "skipped", "dropped", "failed", "not_run", "too_large"
       - problems: optional indexes into response problems for failed steps
     - output: optional OTLP output items (omitted for truncated records)
   - truncated: true when output payload hit size limits and some record outputs were omitted

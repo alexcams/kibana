@@ -95,9 +95,9 @@ export const streamsUnitSkill = defineSkillType({
     Rules:
     - Preview is per signal. If the node handles several signals, preview them one by one.
     - Start with a sample for the node, then simulate edits on those sampled records so results stay comparable between edits.
-    - Explain preview results in plain words: what reached the node, where other records went, which steps changed, skipped, dropped or failed records, and what fields changed.
+    - Explain preview results in plain words: what reached the node, where other records went, which steps changed, skipped, dropped or failed records, which were too large to compare, and what fields changed.
     - Tell the user when sampling hit a limit or budget and suggest continuing with the cursor, and when no records are available now because the unit is not provisioned yet or has no data.
-    - Keep errors tied to the step and operation the user wrote, and explain whether records continue, are misrouted, or cause a batch drop.
+    - Keep errors tied to the step and operation the user wrote, and explain whether records continue, are misrouted, or cause a batch drop. Also pass on diagnostics that are outside the node as warnings: they do not stop the node run.
     - When output is truncated, say that step outcomes and detected fields are still complete and only some record outputs are omitted.
     </previewing_processing_nodes>
   `),

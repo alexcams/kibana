@@ -42,7 +42,7 @@ export const STREAMS_PREVIEW_UNIT_TOOL_DESCRIPTION = dedent(`
       - "no_data": unit can receive the signal but no records are currently available
   - operation "simulate":
     - diagnostics: draft diagnostics outside the selected node; these are warnings here and do not stop the run
-    - problems: grouped errors with count, each naming step, processor, operation, effect and message
+    - problems: grouped errors with count, each naming step, processor, effect and message (and operation when present)
       - effect is one of "continued" or "batch_dropped"
     - steps: ordered step metadata, each with index, processor and fields changed by that step
     - detected_fields: canonical OTTL field paths changed between input and output
@@ -60,6 +60,6 @@ export const STREAMS_PREVIEW_UNIT_TOOL_DESCRIPTION = dedent(`
     - 404 when the unit was not found
     - 413 when request limits are exceeded
     - 429 when project preview concurrency is exhausted
-    - 500 when the backend fails while running simulate
+    - 502 when the preview backend fails while running simulate or cannot be reached
     - 501 when sample is not implemented yet on the current backend
 `);

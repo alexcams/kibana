@@ -41,6 +41,7 @@ export const STREAMS_PREVIEW_UNIT_TOOL_DESCRIPTION = dedent(`
       - "not_provisioned": unit cannot receive that signal yet
       - "no_data": unit can receive the signal but no records are currently available
   - operation "simulate":
+    - diagnostics: draft diagnostics outside the selected node; these are warnings here and do not stop the run
     - problems: grouped errors with count, each naming step, processor, operation, effect and message
       - effect is one of "continued" or "batch_dropped"
     - steps: ordered step metadata, each with index, processor and fields changed by that step
@@ -48,14 +49,17 @@ export const STREAMS_PREVIEW_UNIT_TOOL_DESCRIPTION = dedent(`
     - records: one item per input record
       - id: input record id
       - steps: one result per step, in order
-        - result is one of "changed", "unchanged", "skipped", "dropped", "failed", "not_run"
+        - result is one of "changed", "unchanged", "skipped", "dropped", "failed", "not_run", or "too_large"
+        - "skipped" means the processor does not apply to the signal; a false condition is currently "unchanged"
         - problems lists indexes into top-level problems for failed steps
-      - output: OTLP JSON item array at the selected output point (empty when dropped)
-    - truncated: true when output payload limits were hit; step outcomes and problems still reflect all finished records
+      - output: OTLP JSON item array at the selected output point (empty when dropped, omitted when cut by limits)
+    - truncated: true when output payload limits or execution limits were hit; step outcomes and problems still reflect all finished records
   - errors:
     - 400 with diagnostics when the draft does not compile (same diagnostics model as unit validation)
+    - 400 as text when the request is invalid (for example node/signal not found in the draft, bad YAML, or records that do not fit the signal)
     - 404 when the unit was not found
     - 413 when request limits are exceeded
     - 429 when project preview concurrency is exhausted
-    - 501 when preview is not implemented for the current backend
+    - 500 when the backend fails while running simulate
+    - 501 when sample is not implemented yet on the current backend
 `);

@@ -78,7 +78,7 @@ export const streamsUnitSkill = defineSkillType({
     - For sample, start with what reached the node and what was scanned. Then explain where other records went (other routes, drops, discard, other signal) and any upstream problems.
     - For simulate, explain what each step did and where failures happened, then what leaves the node. Say when output was truncated.
     - If sample returns no records, use the reason in plain words: not deployed or signal not provisioned, currently no data, or partial read that can continue.
-    - A 400 from preview means the draft does not compile yet. Summarize the diagnostics by the path they name.
+    - A 400 with diagnostics means the draft does not compile. A text 400 is request invalid (for example node/signal not found in the draft or records that do not fit the signal).
 
     Do not call ${PREVIEW_UNIT} for questions that are only about pipeline structure. Answer those from the unit.
     </previewing_processing>

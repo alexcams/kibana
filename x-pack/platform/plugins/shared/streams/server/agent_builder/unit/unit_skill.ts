@@ -11,6 +11,7 @@ import {
   STREAMS_DESIGN_UNIT_TOOL_ID as DESIGN_UNIT,
   STREAMS_GET_UNIT_STATS_TOOL_ID as GET_UNIT_STATS,
   STREAMS_GET_UNIT_TOOL_ID as GET_UNIT,
+  STREAMS_PREVIEW_UNIT_TOOL_ID as PREVIEW_UNIT,
   STREAMS_UNIT_SKILL_ID,
   STREAMS_UNIT_TOOL_IDS,
 } from './tool_ids';
@@ -87,6 +88,18 @@ export const streamsUnitSkill = defineSkillType({
     - Do not guess at a cause the numbers do not show, and do not offer a fix the user did not ask for. When they ask for one, it is a change: ${DESIGN_UNIT}. A destination refused for its credentials is fixed by the user in the destination's own form, never by you.
     - Name the components of a finding by their ids, since those are the labels on the Map.
     </running_pipeline>
+
+    <previewing_processing_nodes>
+    ${PREVIEW_UNIT} previews one processing node of the draft before save. Use it when the user asks to preview what steps do, why a node has no data, what changed after an edit, or where records went before the node.
+
+    Rules:
+    - Preview is per signal. If the node handles several signals, preview them one by one.
+    - Start with a sample for the node, then simulate edits on those sampled records so results stay comparable between edits.
+    - Explain preview results in plain words: what reached the node, where other records went, which steps changed, skipped, dropped or failed records, and what fields changed.
+    - Tell the user when sampling hit a limit or budget and suggest continuing with the cursor, and when no records are available now because the unit is not provisioned yet or has no data.
+    - Keep errors tied to the step and operation the user wrote, and explain whether records continue, are misrouted, or cause a batch drop.
+    - When output is truncated, say that step outcomes and detected fields are still complete and only some record outputs are omitted.
+    </previewing_processing_nodes>
   `),
   getRegistryTools: () => [...STREAMS_UNIT_TOOL_IDS],
 });

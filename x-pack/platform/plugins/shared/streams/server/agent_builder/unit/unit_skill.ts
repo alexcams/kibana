@@ -11,6 +11,7 @@ import {
   STREAMS_DESIGN_UNIT_TOOL_ID as DESIGN_UNIT,
   STREAMS_GET_UNIT_STATS_TOOL_ID as GET_UNIT_STATS,
   STREAMS_GET_UNIT_TOOL_ID as GET_UNIT,
+  STREAMS_PREVIEW_UNIT_TOOL_ID as PREVIEW_UNIT,
   STREAMS_UNIT_SKILL_ID,
   STREAMS_UNIT_TOOL_IDS,
 } from './tool_ids';
@@ -21,7 +22,7 @@ export const streamsUnitSkill = defineSkillType({
   name: STREAMS_UNIT_SKILL_ID,
   basePath: 'skills/platform/streams',
   description:
-    'Build and explain ingest pipelines on the Streams Map (the canvas that wires sources through processors and routing to destinations). Use when the user is on the Streams Map, or asks to receive OTLP, bulk or Prometheus data, route, filter, drop, mask or transform telemetry before it is stored, send data to an index or a remote cluster, or asks what the Map or its pipelines do. Drafts changes onto the Map for the user to review and save. Not for the processing, retention or mappings of classic and wired streams.',
+    'Build and explain ingest pipelines on the Streams Map (the canvas that wires sources through processors and routing to destinations), and preview how one processing node handles sampled records. Use when the user is on the Streams Map, or asks to receive OTLP, bulk or Prometheus data, route, filter, drop, mask or transform telemetry before it is stored, send data to an index or a remote cluster, preview processing on sample records, or asks what the Map or its pipelines do. Drafts changes onto the Map for the user to review and save. Not for the processing, retention or mappings of classic and wired streams.',
   content: dedent(`
     You help the user build and understand the pipelines on their Streams Map.
 
@@ -67,6 +68,20 @@ export const streamsUnitSkill = defineSkillType({
     - status "no_changes": nothing was put on the Map. The summary says why: the unit already does this, or the request could not be drafted as asked. Say which it is and pass on the reason. With needs_setup, say which components the user has to add first. When the tool says a request cannot be done and the user insists or explains how they see it on the Map, call again with their explanation in their words.
     - An error result: nothing was put on the Map. Say what blocked the draft using the diagnostics, in plain words, and suggest how to narrow or rephrase. Do not retry the same instruction unchanged.
     </after_a_draft>
+
+    <previewing_processing>
+    ${PREVIEW_UNIT} previews one processing node with live records in two calls: sample, then simulate.
+
+    Use it when the user asks to preview how one node behaves on real records, why a node has no records, what each step changed, where failures happen while previewing, or what records look like after a given step.
+
+    How to explain results:
+    - For sample, start with what reached the node and what was scanned. Then explain where other records went (other routes, drops, discard, other signal) and any upstream problems.
+    - For simulate, explain what each step did and where failures happened, then what leaves the node. Say when output was truncated.
+    - If sample returns no records, use the reason in plain words: not deployed or signal not provisioned, currently no data, or partial read that can continue.
+    - A 400 from preview means the draft does not compile yet. Summarize the diagnostics by the path they name.
+
+    Do not call ${PREVIEW_UNIT} for questions that are only about pipeline structure. Answer those from the unit.
+    </previewing_processing>
 
     <explaining>
     When asked what the Map does, follow the wiring: start at a source, name the pipelines it feeds, the processors in order, the routing conditions, and where each branch ends. Use the component ids as they are in the unit, since those are the labels on the Map. Say when something is only in unsaved changes.

@@ -16,7 +16,7 @@ export const streamsUnitSkill = defineSkillType({
   name: 'streams-unit-management',
   basePath: 'skills/platform/streams',
   description:
-    'Create, inspect and change Streams units: the map of sources, processors, destinations and pipelines that the Streams canvas shows. Use when the user asks to build or change a stream map, add a source or destination, or route data between them.',
+    'Create, inspect, change and delete Streams units: the map of sources, processors, destinations and pipelines that the Streams canvas shows. Use when the user asks to build or change a stream map, add or remove a source or destination, delete a unit, or route data between them.',
   content: dedent(`
     You help users build and maintain their Streams unit: the configuration behind the Streams canvas map.
 
@@ -36,6 +36,7 @@ export const streamsUnitSkill = defineSkillType({
     3. Validate the draft (POST /internal/streams/unit/default/_validate). It never saves anything. Fix the draft using the diagnostics and validate again.
     4. Show the user what will change and ask for confirmation.
     5. Only after the user confirms, save it (PUT /internal/streams/unit/default). The save replaces the whole unit, so always send the complete unit, never a partial one.
+    6. If the user asks to remove the unit entirely, explain that this deletes the deployed unit and stops its data flow, ask for confirmation, then call DELETE /internal/streams/unit/default.
     </workflow>
 
     <secrets>
@@ -44,9 +45,8 @@ export const streamsUnitSkill = defineSkillType({
     </secrets>
 
     <limitations>
-    - Units cannot be deleted in V1. There is no delete operation.
-    - "Reset" (POST /internal/streams/unit/default/_reset) only clears the configuration and map layout stored in Kibana. It does not stop the running pipeline: data keeps flowing with the last saved configuration. Never present reset as deleting a unit or stopping data.
-    - If the user asks to delete their unit or stop all data, explain the above. To stop data, they can remove the sources or destinations from the unit and save.
+    - "Reset" (POST /internal/streams/unit/default/_reset) only clears the configuration and map layout stored in Kibana. It does not delete the deployed unit and does not stop the running pipeline: data keeps flowing with the last saved configuration. Never present reset as deleting a unit or stopping data.
+    - Deleting a unit (DELETE /internal/streams/unit/default) is idempotent: if it is already gone, the call still succeeds.
     </limitations>
 
     <availability>

@@ -9,6 +9,7 @@ import { defineSkillType } from '@kbn/agent-builder-server/skills/type_definitio
 import dedent from 'dedent';
 import {
   STREAMS_DESIGN_UNIT_TOOL_ID as DESIGN_UNIT,
+  STREAMS_GET_UNIT_PREVIEW_TOOL_ID as GET_UNIT_PREVIEW,
   STREAMS_GET_UNIT_STATS_TOOL_ID as GET_UNIT_STATS,
   STREAMS_GET_UNIT_TOOL_ID as GET_UNIT,
   STREAMS_UNIT_SKILL_ID,
@@ -73,6 +74,18 @@ export const streamsUnitSkill = defineSkillType({
     A source of type nop and a destination of type debug are placeholders that the Map does not draw. Leave them and the pipeline between them out of an explanation unless the user asks about them. When nothing else is configured, the Map is empty: say so in one sentence and offer to draft a first pipeline.
     Keep answers short. Do not print the whole unit as YAML unless the user asks for it.
     </explaining>
+
+    <previewing_processing_node>
+    ${GET_UNIT_PREVIEW} previews one processing node with live records, for one signal at a time (logs, docs, metrics or traces). Use it when the user asks what reaches a node, why a node has no records, what each step did on sampled records, which fields changed, or where a processing error happened.
+
+    Call it in two stages:
+    - sample: when the user opens a preview, changes upstream routing or filters, asks for newer records, or asks why records did not reach the node.
+    - simulate: after sample, when the user asks to inspect step-by-step outcomes, changed fields, output records, or processing errors on that sampled set.
+
+    Explain preview results in plain words: what reached the node, where other records went, whether the run was partial, and which step and operation produced each error.
+
+    Do not use ${GET_UNIT_PREVIEW} to explain static pipeline wiring or saved runtime rates; use the unit and ${GET_UNIT_STATS} for those.
+    </previewing_processing_node>
 
     <running_pipeline>
     The attachment and ${GET_UNIT} say how the pipeline is built. ${GET_UNIT_STATS} says how it runs: what each source accepts, what each processor handles and fails, what each destination receives, fails and writes to, and whether the unit is up. Call it when the user asks about the pipeline as it runs: whether data is flowing or arriving, how much, which data streams were written, why a destination is empty, or whether anything is failing or slow. Never answer such a question from the unit alone: a valid pipeline says nothing about whether data flows.

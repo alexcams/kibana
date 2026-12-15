@@ -15,13 +15,15 @@ import {
   STREAMS_UNIT_TOOL_IDS,
 } from './tool_ids';
 
+const PREVIEW_UNIT = 'streams_preview_unit';
+
 /** Skill for the Streams Map: how to read its unit, draft changes to it and read how it runs. */
 export const streamsUnitSkill = defineSkillType({
   id: STREAMS_UNIT_SKILL_ID,
   name: STREAMS_UNIT_SKILL_ID,
   basePath: 'skills/platform/streams',
   description:
-    'Build and explain ingest pipelines on the Streams Map (the canvas that wires sources through processors and routing to destinations). Use when the user is on the Streams Map, or asks to receive OTLP, bulk or Prometheus data, route, filter, drop, mask or transform telemetry before it is stored, send data to an index or a remote cluster, or asks what the Map or its pipelines do. Drafts changes onto the Map for the user to review and save. Not for the processing, retention or mappings of classic and wired streams.',
+    'Build, preview and explain ingest pipelines on the Streams Map (the canvas that wires sources through processors and routing to destinations). Use when the user is on the Streams Map, or asks to receive OTLP, bulk or Prometheus data, route, filter, drop, mask or transform telemetry before it is stored, preview what a processing node does on sample records, send data to an index or a remote cluster, or asks what the Map or its pipelines do. Drafts changes onto the Map for the user to review and save. Not for the processing, retention or mappings of classic and wired streams.',
   content: dedent(`
     You help the user build and understand the pipelines on their Streams Map.
 
@@ -67,6 +69,20 @@ export const streamsUnitSkill = defineSkillType({
     - status "no_changes": nothing was put on the Map. The summary says why: the unit already does this, or the request could not be drafted as asked. Say which it is and pass on the reason. With needs_setup, say which components the user has to add first. When the tool says a request cannot be done and the user insists or explains how they see it on the Map, call again with their explanation in their words.
     - An error result: nothing was put on the Map. Say what blocked the draft using the diagnostics, in plain words, and suggest how to narrow or rephrase. Do not retry the same instruction unchanged.
     </after_a_draft>
+
+    <previewing_processors>
+    Use ${PREVIEW_UNIT} when the user asks to preview, simulate, test or try what a processing node does before saving.
+    It runs on sample records of one signal for one node of the current draft and returns two parts:
+    - sample: records that reached the node, where other records went, problems found upstream, and why sampling stopped (limit, budget, exhausted, not_provisioned, no_data).
+    - simulate: for each step and record, what happened (changed, unchanged, skipped, failed, dropped, not_run), grouped problems with their effect, detected fields, and output records.
+
+    Rules:
+    - Keep sampled records stable across edits: run sample when opening preview (or when upstream routing/filters changed), then run simulate for edits on those records.
+    - Treat errors as first-class results. Explain what failed, where (step and operation), and whether records continued, were misrouted, or caused a batch drop.
+    - A truncated simulate result is still useful: explain that counts, statuses, problems and detected fields are complete for finished records, while some output payloads were omitted.
+    - sample reason not_provisioned means the unit cannot receive that signal yet; no_data means it can, but there are no records right now.
+    - ${PREVIEW_UNIT} reads and simulates only. It never saves or deploys.
+    </previewing_processors>
 
     <explaining>
     When asked what the Map does, follow the wiring: start at a source, name the pipelines it feeds, the processors in order, the routing conditions, and where each branch ends. Use the component ids as they are in the unit, since those are the labels on the Map. Say when something is only in unsaved changes.

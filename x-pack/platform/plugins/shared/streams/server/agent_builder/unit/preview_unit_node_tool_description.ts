@@ -45,13 +45,16 @@ export const STREAMS_PREVIEW_UNIT_NODE_TOOL_DESCRIPTION = dedent(`
     - cursor: optional cursor for the next page of older data
     - reason: "limit" | "budget" | "exhausted" | "not_provisioned" | "no_data"
   - operation "simulate":
+    - diagnostics: draft diagnostics outside what the selected node runs (reported as warnings, so the node can still be previewed)
     - problems: grouped failures with step, processor, optional operation, effect, message, count
     - steps: one entry per step with index, processor and fields changed by that step
     - detected_fields: canonical field paths changed between input and output
     - records: one entry per input record with:
-      - steps: one result per step, where result is "changed" | "unchanged" | "skipped" | "dropped" | "failed" | "not_run"
+      - steps: one result per step, where result is "changed" | "unchanged" | "skipped" | "dropped" | "failed" | "not_run" | "too_large"
       - problems: optional indexes into problems on failed steps
       - output: optional output records (one normally, none when dropped, several when split)
     - truncated: true when output was cut at response size limits
-  - On draft compile errors: an error result with diagnostics for what must be fixed in the draft.
+    - note on step outcomes: for now, a false condition still reports "unchanged"; "skipped" is for steps whose processor does not apply to the selected signal
+  - On draft compile errors: an error result with diagnostics for what must be fixed in the selected node's draft.
+  - On internal preview failures: an error result; ask the user to retry.
 `);

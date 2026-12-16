@@ -76,7 +76,7 @@ export const streamsUnitSkill = defineSkillType({
     </explaining>
 
     <previewing_processing_nodes>
-    ${PREVIEW_UNIT_NODE} previews one processing node of the draft before save. It can show sample records that reach that node, where the others went, what each step did on those records, which fields changed, and the errors mapped to the step and operation the user wrote.
+    ${PREVIEW_UNIT_NODE} previews one processing node of the draft before save. It can show sample records that reach that node, where the others went, what each step did on those records, which fields changed, and the errors mapped to the step (and, when available, the operation) the user wrote.
     Call it when the user asks to preview a node, test an edit before save, inspect one step's output, understand why a node has no records, or understand which step failed and what happened to those records.
     Do not use it to explain the wiring of the pipeline, to save or deploy anything, or to infer production traffic rates: that remains ${GET_UNIT_STATS}.
     </previewing_processing_nodes>

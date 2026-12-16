@@ -11,6 +11,7 @@ import { internalNamespaces } from '@kbn/agent-builder-common/base/namespaces';
 export const STREAMS_DESIGN_UNIT_TOOL_ID = `${internalNamespaces.streams}.design_unit`;
 export const STREAMS_GET_UNIT_TOOL_ID = `${internalNamespaces.streams}.get_unit`;
 export const STREAMS_GET_UNIT_STATS_TOOL_ID = `${internalNamespaces.streams}.get_unit_stats`;
+export const STREAMS_PREVIEW_UNIT_NODE_TOOL_ID = `${internalNamespaces.streams}.preview_unit_node`;
 
 export const STREAMS_UNIT_TOOL_IDS = [
   STREAMS_DESIGN_UNIT_TOOL_ID,

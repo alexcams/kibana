@@ -11,6 +11,7 @@ import {
   STREAMS_DESIGN_UNIT_TOOL_ID as DESIGN_UNIT,
   STREAMS_GET_UNIT_STATS_TOOL_ID as GET_UNIT_STATS,
   STREAMS_GET_UNIT_TOOL_ID as GET_UNIT,
+  STREAMS_PREVIEW_UNIT_NODE_TOOL_ID as PREVIEW_UNIT_NODE,
   STREAMS_UNIT_SKILL_ID,
   STREAMS_UNIT_TOOL_IDS,
 } from './tool_ids';
@@ -73,6 +74,12 @@ export const streamsUnitSkill = defineSkillType({
     A source of type nop and a destination of type debug are placeholders that the Map does not draw. Leave them and the pipeline between them out of an explanation unless the user asks about them. When nothing else is configured, the Map is empty: say so in one sentence and offer to draft a first pipeline.
     Keep answers short. Do not print the whole unit as YAML unless the user asks for it.
     </explaining>
+
+    <previewing_processing_nodes>
+    ${PREVIEW_UNIT_NODE} previews one processing node of the draft before save. It can show sample records that reach that node, where the others went, what each step did on those records, which fields changed, and the errors mapped to the step and operation the user wrote.
+    Call it when the user asks to preview a node, test an edit before save, inspect one step's output, understand why a node has no records, or understand which step failed and what happened to those records.
+    Do not use it to explain the wiring of the pipeline, to save or deploy anything, or to infer production traffic rates: that remains ${GET_UNIT_STATS}.
+    </previewing_processing_nodes>
 
     <running_pipeline>
     The attachment and ${GET_UNIT} say how the pipeline is built. ${GET_UNIT_STATS} says how it runs: what each source accepts, what each processor handles and fails, what each destination receives, fails and writes to, and whether the unit is up. Call it when the user asks about the pipeline as it runs: whether data is flowing or arriving, how much, which data streams were written, why a destination is empty, or whether anything is failing or slow. Never answer such a question from the unit alone: a valid pipeline says nothing about whether data flows.

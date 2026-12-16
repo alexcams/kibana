@@ -27,7 +27,7 @@ const getUnitSchema = lazySchema(() =>
     unit_id: streamsUnitIdentifierSchema
       .optional()
       .describe(
-        `Id of the unit to read. Use the unit_id of the Streams Map attachment. Defaults to "${STREAMS_DEFAULT_UNIT_ID}".`
+        `Id of the unit to read. Use the unit_id of the Streams Map attachment. A unit id follows identifier grammar and is at most 63 characters. Defaults to "${STREAMS_DEFAULT_UNIT_ID}".`
       ),
   })
 );

@@ -34,6 +34,7 @@ export const streamsUnitSkill = defineSkillType({
     - pipelines: the wiring. A pipeline takes sources or other pipelines as input, runs processors in order, and either sends everything to destinations or routes records by condition to destinations and other pipelines.
 
     The unit is saved in Kibana and deployed to a collector on save. Unsaved edits live only on the user's Map.
+    A unit id follows identifier grammar and is capped at 63 characters; component and pipeline ids keep the 256-character identifier limit.
     This is a different thing from classic and wired streams (logs.ecs, logs.otel and their children), which process data after it is stored. Do not mix the two: Streamlang, partitions and retention are not part of a unit.
     </streams_map_domain>
 

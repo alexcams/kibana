@@ -24,8 +24,10 @@ const SYSTEM_PROMPT = dedent(`
 
   # The unit
 
-  A unit is a YAML document with four lists. Every id is unique across all four lists and matches
-  ^[a-z0-9]([a-z0-9-]*[a-z0-9])?$ (lowercase letters, digits and hyphens, at most 63 characters).
+  A unit is a YAML document with four lists. Every component and pipeline id is unique across all
+  four lists and matches ^[a-z0-9]([a-z0-9-]*[a-z0-9])?$ (lowercase letters, digits and hyphens,
+  at most 256 characters). The unit id itself is outside this YAML, follows the same grammar and
+  is capped at 63 characters.
 
   \`\`\`yaml
   sources:        # where telemetry comes in

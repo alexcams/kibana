@@ -238,7 +238,7 @@ export const createDesignUnitTool = (
     - For a follow-up message ("also drop debug logs"), call again: the tool starts from the previous draft.
     - Never pass secrets, API keys or passwords in the instruction. A component that needs one (a remote cluster, for example) is left out of the draft: the user adds it with the Map's own form.
 
-    **Result:** status "proposal_not_applied" with a summary, the ids the draft adds, removes and changes, the components left out because they need a secret (needs_setup), and warnings to pass on to the user. retried_for only says what the tool corrected on the way and needs no mention. status "no_changes" when nothing was put on the Map: the unit already does what was asked, or everything asked for is in needs_setup. An error result lists the diagnostics the last attempt could not fix.
+    **Result:** status "proposal_not_applied" with a summary, the ids the draft adds, removes and changes, the components left out because they need a secret (needs_setup), and warnings to pass on to the user. retried_for only says what the tool corrected on the way and needs no mention. status "no_changes" when nothing was put on the Map: the unit already does what was asked, or everything asked for is in needs_setup. An error result lists the diagnostics the last attempt could not fix; when a diagnostic has path, it is an RFC 6901 JSON Pointer into the submitted unit YAML (for example "/sources/1" or "/pipelines/0/config/0"), and line is one-based.
   `),
   tags: ['streams'],
   annotations: {

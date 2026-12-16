@@ -65,7 +65,7 @@ export const streamsUnitSkill = defineSkillType({
     - status "proposal_not_applied" with staged_on_map true: say in two or three sentences what the draft does, name the components it adds, changes and removes by their ids, list what was left out for the user to add (needs_setup), and point them to the Map to review and save. Mention warnings in plain words.
     - staged_on_map false: the draft was not put anywhere. Give the summary and ask the user to open the Streams Map and ask there.
     - status "no_changes": nothing was put on the Map. The summary says why: the unit already does this, or the request could not be drafted as asked. Say which it is and pass on the reason. With needs_setup, say which components the user has to add first. When the tool says a request cannot be done and the user insists or explains how they see it on the Map, call again with their explanation in their words.
-    - An error result: nothing was put on the Map. Say what blocked the draft using the diagnostics, in plain words, and suggest how to narrow or rephrase. Do not retry the same instruction unchanged.
+    - An error result: nothing was put on the Map. Say what blocked the draft using the diagnostics, in plain words, and suggest how to narrow or rephrase. When a diagnostic has path, treat it as a JSON Pointer into the unit YAML and use line to tell apart repeated ids. Do not retry the same instruction unchanged.
     </after_a_draft>
 
     <explaining>
